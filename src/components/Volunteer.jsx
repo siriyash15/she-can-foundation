@@ -2,7 +2,7 @@ function Volunteer(){
 
 return(
 
-<div>
+<div className="volunteer">
 
 <h1>Volunteer Registration</h1>
 

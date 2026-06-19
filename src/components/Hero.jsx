@@ -23,7 +23,7 @@ Inspiring Change
 
 </h1>
 
-<p>
+<p style={{ color: "#00FF00" }}>
 
 When women rise,
 

@@ -6,7 +6,7 @@ function Landing() {
 
   return (
 
-    <div
+    <div className="landing"
       style={{
         height: "100vh",
         background: "linear-gradient(135deg,#7C3AED,#EC4899)",
@@ -20,8 +20,8 @@ function Landing() {
 
       <h1 style={{fontSize:"55px"}}>
 
-        🌸 She Can Foundation
-
+         She Can Foundation
+        <img src="/images/home.jpg" width="350" style={{ display: "block", margin: "0 auto" }} />
       </h1>
 
       <h2>

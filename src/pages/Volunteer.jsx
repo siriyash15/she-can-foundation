@@ -12,7 +12,7 @@ setSubmitted(true);
 
 return(
 
-<div style={{textAlign:"center"}}>
+<div className="volunteer" style={{textAlign:"center"}}>
 
 <h1>
 

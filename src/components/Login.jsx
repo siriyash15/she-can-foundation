@@ -34,7 +34,7 @@ function Login() {
 
   return (
 
-    <div
+    <div className="login-page"
       style={{
         height: "100vh",
         display: "flex",
@@ -45,7 +45,7 @@ function Login() {
       }}
     >
 
-      <div
+      <div className="login-card"
         style={{
           background: "white",
           padding: "40px",

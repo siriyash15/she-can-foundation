@@ -1,46 +1,117 @@
-import { auth } from "../firebase";
-import {
-GoogleAuthProvider,
-signInWithPopup
-} from "firebase/auth";
-
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import {
+  GoogleAuthProvider,
+  signInWithPopup,
+  signInWithEmailAndPassword,
+} from "firebase/auth";
+import { auth } from "../firebase";
 
-function Login(){
+function Login() {
 
-const navigate=useNavigate();
+  const navigate = useNavigate();
 
-const login=()=>{
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
-const provider=new GoogleAuthProvider();
+  const loginWithEmail = async () => {
 
-signInWithPopup(auth,provider)
+    try {
 
-.then(()=>{
+      await signInWithEmailAndPassword(auth, email, password);
 
-navigate("/home");
+      navigate("/home");
 
-})
+    } catch (error) {
 
-.catch(console.log);
+      alert(error.message);
 
-}
+    }
 
-return(
+  };
 
-<div>
+  const googleLogin = async () => {
 
-<h1>Login</h1>
+    const provider = new GoogleAuthProvider();
 
-<button onClick={login}>
+    try {
 
-Login with Google
+      await signInWithPopup(auth, provider);
 
-</button>
+      navigate("/home");
 
-</div>
+    } catch (error) {
 
-)
+      alert(error.message);
+
+    }
+
+  };
+
+  return (
+
+    <div className="login-page">
+
+      <div className="login-card">
+
+        <h1>🌸 She Can Foundation</h1>
+
+        <p>Empowering Women Through Education</p>
+
+        <input
+          type="email"
+          placeholder="Email"
+          value={email}
+          onChange={(e)=>setEmail(e.target.value)}
+        />
+
+        <br /><br />
+
+        <input
+          type="password"
+          placeholder="Password"
+          value={password}
+          onChange={(e)=>setPassword(e.target.value)}
+        />
+
+        <br /><br />
+
+        <button onClick={loginWithEmail}>
+          Login
+        </button>
+
+        <br /><br />
+
+        <p>──────── OR ────────</p>
+
+        <br />
+
+        <button onClick={googleLogin}>
+          Continue with Google
+        </button>
+        <p>
+
+Don't have an account?
+
+<span
+style={{
+color:"#7C3AED",
+cursor:"pointer",
+marginLeft:"5px"
+}}
+onClick={()=>navigate("/signup")}
+>
+
+Sign Up
+
+</span>
+
+</p>
+      </div>
+
+    </div>
+
+  );
 
 }
 
